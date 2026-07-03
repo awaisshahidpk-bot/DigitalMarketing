@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Awais Shahid — Digital Marketing Manager</title>
+<meta name="description" content="Awais Shahid — Digital Marketing Manager. Paid media, content strategy & performance growth across Meta, Google, TikTok and LinkedIn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0E1B;
+    --bg-card:#12172A;
+    --bg-card-hover:#161d36;
+    --line:#232a44;
+    --lime:#C6FF3D;
+    --lime-dim:#8fc22b;
+    --purple:#8B7BFF;
+    --text:#F2F4FA;
+    --text-muted:#8B93AB;
+    --text-faint:#5A6280;
+    --radius:14px;
+    --maxw:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background:
+      radial-gradient(700px 500px at 85% -5%, rgba(139,123,255,0.16), transparent 60%),
+      radial-gradient(600px 460px at 5% 10%, rgba(198,255,61,0.08), transparent 60%);
+    pointer-events:none;
+    z-index:0;
+  }
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif; font-weight:700; letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+  ::selection{background:var(--lime); color:#0A0E1B;}
+  :focus-visible{outline:2px solid var(--lime); outline-offset:3px;}
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(10,14,27,0.78);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; padding:18px 0;}
+  .logo{font-family:'Space Grotesk'; font-weight:700; font-size:18px; display:flex; align-items:center; gap:8px;}
+  .logo .dot{width:8px; height:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 12px var(--lime);}
+  .navlinks{display:flex; gap:32px; font-size:14px; color:var(--text-muted);}
+  .navlinks a{transition:color .2s;}
+  .navlinks a:hover{color:var(--lime);}
+  .status-pill{
+    display:flex; align-items:center; gap:8px;
+    border:1px solid var(--line); border-radius:999px;
+    padding:7px 14px; font-size:12px; color:var(--text-muted);
+    font-family:'JetBrains Mono';
+  }
+  .status-pill .blip{width:6px; height:6px; border-radius:50%; background:var(--lime); animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(198,255,61,.5);} 50%{opacity:.5;box-shadow:0 0 0 5px rgba(198,255,61,0);}}
+  .navtoggle{display:none;}
+
+  /* HERO */
+  .hero{padding:76px 0 60px; position:relative;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono'; font-size:12px; color:var(--lime);
+    border:1px solid rgba(198,255,61,.3); background:rgba(198,255,61,.06);
+    padding:6px 12px; border-radius:999px; margin-bottom:22px;
+  }
+  h1.title{font-size:clamp(38px,5.2vw,58px); line-height:1.04; margin-bottom:18px;}
+  h1.title .accent{color:var(--lime);}
+  .subhead{font-size:17px; color:var(--text-muted); max-width:520px; margin-bottom:30px;}
+  .subhead b{color:var(--text); font-weight:600;}
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:34px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 22px; border-radius:10px; font-size:14px; font-weight:600;
+    transition:all .2s;
+  }
+  .btn-primary{background:var(--lime); color:#0A0E1B;}
+  .btn-primary:hover{background:#d8ff6e; transform:translateY(-1px);}
+  .btn-ghost{border:1px solid var(--line); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--purple); color:var(--purple);}
+  .langs{display:flex; gap:18px; flex-wrap:wrap; font-size:13px; color:var(--text-faint);}
+  .langs span b{color:var(--text-muted); font-weight:600;}
+
+  /* Hero visual: growth curve */
+  .chart-card{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 20px 16px; position:relative;
+  }
+  .chart-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;}
+  .chart-head .label{font-family:'JetBrains Mono'; font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.06em;}
+  .chart-head .value{font-family:'Space Grotesk'; font-size:15px; color:var(--lime);}
+  svg#growth{width:100%; height:auto; display:block;}
+  .growth-path{
+    fill:none; stroke:url(#lineGrad); stroke-width:3; stroke-linecap:round;
+    stroke-dasharray:900; stroke-dashoffset:900;
+    animation:draw 2.2s cubic-bezier(.4,0,.2,1) forwards .3s;
+  }
+  .growth-fill{opacity:0; animation:fadein 1.2s ease forwards 1.6s;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes fadein{to{opacity:1;}}
+  .dot-pt{opacity:0; transform-origin:center;}
+  .dot-pt circle.core{fill:var(--lime);}
+  .dot-pt circle.halo{fill:none; stroke:var(--lime); stroke-width:1.5; opacity:.5;}
+  .dot-pt{animation:popin .5s cubic-bezier(.34,1.56,.64,1) forwards;}
+  .metric-badges{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:14px;}
+  .mbadge{
+    background:#0d1226; border:1px solid var(--line); border-radius:10px; padding:12px 14px;
+  }
+  .mbadge .num{font-family:'Space Grotesk'; font-size:22px; color:var(--text); display:block;}
+  .mbadge .num.lime{color:var(--lime);}
+  .mbadge .num.purple{color:var(--purple);}
+  .mbadge .cap{font-size:11px; color:var(--text-faint); font-family:'JetBrains Mono'; margin-top:2px; display:block;}
+  @keyframes popin{from{opacity:0; transform:scale(.4);} to{opacity:1; transform:scale(1);}}
+
+  section{padding:84px 0; border-top:1px solid var(--line); position:relative;}
+  .sec-head{margin-bottom:44px; max-width:640px;}
+  .sec-eyebrow{font-family:'JetBrains Mono'; font-size:12px; color:var(--purple); letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px;}
+  .sec-title{font-size:clamp(26px,3.4vw,36px);}
+  .sec-title .accent{color:var(--lime);}
+  .sec-sub{color:var(--text-muted); margin-top:12px; font-size:15px;}
+
+  /* Competencies */
+  .comp-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  .comp-card{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; transition:border-color .2s, transform .2s;
+  }
+  .comp-card:hover{border-color:var(--lime); transform:translateY(-3px);}
+  .comp-icon{font-size:26px; margin-bottom:14px; display:block;}
+  .comp-card h3{font-size:17px; margin-bottom:8px;}
+  .comp-card p{font-size:13.5px; color:var(--text-muted); margin-bottom:14px;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:6px;}
+  .tag{font-family:'JetBrains Mono'; font-size:11px; color:var(--text-muted); border:1px solid var(--line); padding:4px 9px; border-radius:6px;}
+
+  /* Platform bars */
+  .platform-block{margin-top:52px;}
+  .platform-list{display:flex; flex-direction:column; gap:16px; margin-top:22px;}
+  .plat-row{display:grid; grid-template-columns:150px 1fr 46px; align-items:center; gap:16px;}
+  .plat-name{font-size:14px; font-weight:600; display:flex; align-items:center; gap:8px;}
+  .bar-track{height:8px; border-radius:6px; background:#151a30; overflow:hidden;}
+  .bar-fill{height:100%; border-radius:6px; background:linear-gradient(90deg,var(--purple),var(--lime)); width:0; animation:fillbar 1.4s ease forwards;}
+  .plat-pct{font-family:'JetBrains Mono'; font-size:12px; color:var(--text-faint); text-align:right;}
+  @keyframes fillbar{to{width:var(--w);}}
+
+  /* Impact numbers */
+  .impact-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  .impact-card{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px 22px; text-align:left;
+  }
+  .impact-card .big{font-family:'Space Grotesk'; font-size:38px; color:var(--lime); display:block; line-height:1;}
+  .impact-card .cap{color:var(--text-muted); font-size:13px; margin-top:8px;}
+
+  /* Experience timeline */
+  .timeline{display:flex; flex-direction:column;}
+  .tl-item{
+    display:grid; grid-template-columns:170px 24px 1fr; gap:0 20px; padding-bottom:44px; position:relative;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-date{font-family:'JetBrains Mono'; font-size:12px; color:var(--text-faint); padding-top:3px;}
+  .tl-marker{display:flex; flex-direction:column; align-items:center;}
+  .tl-marker .node{width:12px; height:12px; border-radius:50%; background:var(--bg); border:2px solid var(--lime); box-shadow:0 0 0 4px rgba(198,255,61,.08); flex-shrink:0; margin-top:3px;}
+  .tl-marker .stem{flex:1; width:1px; background:var(--line); margin-top:6px;}
+  .tl-item:last-child .stem{display:none;}
+  .tl-content h3{font-size:18px; margin-bottom:2px;}
+  .tl-content .org{font-size:13.5px; color:var(--purple); margin-bottom:12px; display:block;}
+  .tl-content ul{padding-left:18px; color:var(--text-muted); font-size:14px; display:flex; flex-direction:column; gap:7px;}
+  .tl-content li::marker{color:var(--lime);}
+
+  /* Freelance highlight */
+  .freelance-card{
+    background:linear-gradient(135deg, rgba(139,123,255,.08), rgba(198,255,61,.05));
+    border:1px solid var(--line); border-radius:var(--radius); padding:34px;
+    display:grid; grid-template-columns:1fr auto; gap:24px; align-items:center;
+  }
+  .freelance-card h3{font-size:20px; margin-bottom:8px;}
+  .freelance-card p{color:var(--text-muted); font-size:14.5px; max-width:520px;}
+  .fl-stats{display:flex; gap:28px;}
+  .fl-stats div{text-align:center;}
+  .fl-stats .n{font-family:'Space Grotesk'; font-size:26px; color:var(--lime); display:block;}
+  .fl-stats .l{font-size:11px; color:var(--text-faint); font-family:'JetBrains Mono'; margin-top:4px;}
+
+  /* Testimonials */
+  .testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  .testi-card{background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius); padding:22px;}
+  .stars{color:var(--lime); font-size:13px; margin-bottom:10px; letter-spacing:2px;}
+  .testi-card p{font-size:13.5px; color:var(--text-muted); margin-bottom:16px; line-height:1.6;}
+  .testi-foot{display:flex; align-items:center; gap:10px;}
+  .avatar{width:30px; height:30px; border-radius:50%; background:linear-gradient(135deg,var(--purple),var(--lime)); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#0A0E1B;}
+  .testi-foot .who{font-size:12.5px;}
+  .testi-foot .who b{display:block; color:var(--text);}
+  .testi-foot .who span{color:var(--text-faint); font-size:11.5px;}
+
+  /* Tools */
+  .tools-cloud{display:flex; flex-wrap:wrap; gap:10px;}
+  .tool-chip{
+    font-family:'JetBrains Mono'; font-size:13px; padding:9px 15px; border-radius:8px;
+    background:var(--bg-card); border:1px solid var(--line); color:var(--text-muted);
+    transition:all .2s;
+  }
+  .tool-chip:hover{border-color:var(--lime); color:var(--text);}
+
+  /* Education / certs */
+  .ed-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .ed-card{background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius); padding:24px;}
+  .ed-card .tagline{font-family:'JetBrains Mono'; font-size:11px; color:var(--purple); text-transform:uppercase; letter-spacing:.06em; margin-bottom:10px;}
+  .ed-card h4{font-size:16px; margin-bottom:4px;}
+  .ed-card span.sub{font-size:13px; color:var(--text-faint);}
+  .cert-list{list-style:none; display:flex; flex-direction:column; gap:10px; margin-top:8px;}
+  .cert-list li{font-size:13.5px; color:var(--text-muted); display:flex; align-items:center; gap:8px;}
+  .cert-list li::before{content:"✓"; color:var(--lime); font-weight:700;}
+
+  /* Contact */
+  .contact-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:36px;}
+  .contact-card{background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius); padding:22px; transition:all .2s;}
+  .contact-card:hover{border-color:var(--lime); transform:translateY(-3px);}
+  .contact-card .ic{font-size:20px; margin-bottom:10px; display:block;}
+  .contact-card .l{font-size:11px; color:var(--text-faint); font-family:'JetBrains Mono'; text-transform:uppercase; margin-bottom:4px;}
+  .contact-card .v{font-size:14px; color:var(--text); word-break:break-word;}
+
+  footer{border-top:1px solid var(--line); padding:32px 0; text-align:center; color:var(--text-faint); font-size:12.5px; font-family:'JetBrains Mono';}
+  footer a:hover{color:var(--lime);}
+
+  @media (max-width:920px){
+    .hero-grid{grid-template-columns:1fr;}
+    .comp-grid{grid-template-columns:1fr 1fr;}
+    .impact-grid{grid-template-columns:1fr 1fr;}
+    .testi-grid{grid-template-columns:1fr;}
+    .ed-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr 1fr;}
+    .freelance-card{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+  }
+  @media (max-width:600px){
+    .comp-grid{grid-template-columns:1fr;}
+    .impact-grid{grid-template-columns:1fr 1fr;}
+    .contact-grid{grid-template-columns:1fr 1fr;}
+    .plat-row{grid-template-columns:100px 1fr 36px; gap:10px;}
+    .tl-item{grid-template-columns:24px 1fr; }
+    .tl-date{grid-column:1/-1; padding-top:0; margin-bottom:6px;}
+    .tl-marker{grid-row:2;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="logo"><span class="dot"></span>Awais Shahid</div>
+      <div class="navlinks">
+        <a href="#competencies">Skills</a>
+        <a href="#impact">Impact</a>
+        <a href="#experience">Experience</a>
+        <a href="#freelance">Freelance</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="status-pill"><span class="blip"></span>Open to Work</div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="border-top:none; padding-top:64px;">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">📍 Dubai, UAE · Available Immediately</div>
+      <h1 class="title">Digital Marketing<br>Manager<span class="accent">.</span></h1>
+      <p class="subhead">Turning <b>paid media, content strategy and AI-assisted content production</b> into measurable growth — 7+ years running multi-channel campaigns across Meta, Google, TikTok and LinkedIn.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:awaisshahidpk@gmail.com">Get in Touch →</a>
+        <a class="btn btn-ghost" href="#experience">View Experience</a>
+      </div>
+      <div class="langs">
+        <span>🇬🇧 <b>English</b> Fluent</span>
+        <span>🇵🇰 <b>Urdu</b> Native</span>
+        <span>🇵🇰 <b>Punjabi</b> Native</span>
+        <span>🇮🇳 <b>Hindi</b> Intermediate</span>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-head">
+        <span class="label">Campaign Performance</span>
+        <span class="value">▲ Growth Trend</span>
+      </div>
+      <svg id="growth" viewBox="0 0 460 220" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#8B7BFF"/>
+            <stop offset="100%" stop-color="#C6FF3D"/>
+          </linearGradient>
+          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#C6FF3D" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#C6FF3D" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g stroke="#1c2340" stroke-width="1">
+          <line x1="0" y1="40" x2="460" y2="40"/>
+          <line x1="0" y1="90" x2="460" y2="90"/>
+          <line x1="0" y1="140" x2="460" y2="140"/>
+          <line x1="0" y1="190" x2="460" y2="190"/>
+        </g>
+        <path class="growth-fill" d="M10,180 C70,175 90,150 140,140 C190,130 210,110 260,90 C310,70 330,55 380,35 C410,25 430,20 450,15 L450,220 L10,220 Z" fill="url(#areaGrad)"/>
+        <path class="growth-path" d="M10,180 C70,175 90,150 140,140 C190,130 210,110 260,90 C310,70 330,55 380,35 C410,25 430,20 450,15" />
+        <g class="dot-pt" style="animation-delay:1.7s">
+          <circle class="halo" cx="140" cy="140" r="9"/><circle class="core" cx="140" cy="140" r="4"/>
+        </g>
+        <g class="dot-pt" style="animation-delay:1.9s">
+          <circle class="halo" cx="260" cy="90" r="9"/><circle class="core" cx="260" cy="90" r="4"/>
+        </g>
+        <g class="dot-pt" style="animation-delay:2.1s">
+          <circle class="halo" cx="380" cy="35" r="9"/><circle class="core" cx="380" cy="35" r="4"/>
+        </g>
+      </svg>
+      <div class="metric-badges">
+        <div class="mbadge"><span class="num lime">6x</span><span class="cap">AVG ROAS</span></div>
+        <div class="mbadge"><span class="num purple">12M+</span><span class="cap">SOCIAL REACH</span></div>
+        <div class="mbadge"><span class="num lime">200%</span><span class="cap">ENGAGEMENT GROWTH</span></div>
+        <div class="mbadge"><span class="num purple">20%</span><span class="cap">BRAND AWARENESS ↑</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="competencies">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">What I Bring</div>
+      <h2 class="sec-title">Full-funnel <span class="accent">marketing execution</span></h2>
+      <p class="sec-sub">From strategy and creative direction to paid media buying and performance reporting — built to plug into a team from day one.</p>
+    </div>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <span class="comp-icon">🎯</span>
+        <h3>Paid Media Strategy</h3>
+        <p>End-to-end campaign management across Meta, Google, TikTok & LinkedIn — briefs to budget optimisation, averaging 6x ROAS.</p>
+        <div class="tag-row"><span class="tag">Meta Ads</span><span class="tag">Google Ads</span><span class="tag">TikTok Ads</span><span class="tag">LinkedIn Ads</span></div>
+      </div>
+      <div class="comp-card">
+        <span class="comp-icon">📊</span>
+        <h3>Performance Analytics & KPIs</h3>
+        <p>Campaign dashboards and reporting that guide budget allocation, channel mix and stakeholder decision-making.</p>
+        <div class="tag-row"><span class="tag">Dashboards</span><span class="tag">A/B Testing</span><span class="tag">Forecasting</span></div>
+      </div>
+      <div class="comp-card">
+        <span class="comp-icon">🎬</span>
+        <h3>AI-Assisted Content Production</h3>
+        <p>Short-form ad content, colour grading and motion graphics — using AI video, image and ideation tools for faster creative turnaround.</p>
+        <div class="tag-row"><span class="tag">Premiere Pro</span><span class="tag">Runway ML</span><span class="tag">Kling AI</span><span class="tag">Google Flow/Veo</span></div>
+      </div>
+      <div class="comp-card">
+        <span class="comp-icon">🤝</span>
+        <h3>B2B Pipeline & Client Retention</h3>
+        <p>Managed enterprise advertiser accounts and B2B campaign strategy, identifying upsell opportunities that grew account spend.</p>
+        <div class="tag-row"><span class="tag">CRM</span><span class="tag">Upsell</span><span class="tag">Negotiation</span></div>
+      </div>
+      <div class="comp-card">
+        <span class="comp-icon">🧭</span>
+        <h3>Market & Competitor Analysis</h3>
+        <p>Shaped go-to-market positioning through structured market research, feeding directly into campaign and product strategy.</p>
+        <div class="tag-row"><span class="tag">Positioning</span><span class="tag">Research</span></div>
+      </div>
+      <div class="comp-card">
+        <span class="comp-icon">🗣️</span>
+        <h3>Stakeholder Presentations</h3>
+        <p>Delivered data-driven product demos and strategy presentations directly to C-level and procurement stakeholders.</p>
+        <div class="tag-row"><span class="tag">C-Level Comms</span><span class="tag">Storytelling</span></div>
+      </div>
+    </div>
+
+    <div class="platform-block">
+      <div class="sec-eyebrow">Platform Depth</div>
+      <div class="platform-list">
+        <div class="plat-row">
+          <div class="plat-name">📸 Meta Ads</div>
+          <div class="bar-track"><div class="bar-fill" style="--w:95%"></div></div>
+          <div class="plat-pct">95%</div>
+        </div>
+        <div class="plat-row">
+          <div class="plat-name">🔍 Google Ads</div>
+          <div class="bar-track"><div class="bar-fill" style="--w:90%"></div></div>
+          <div class="plat-pct">90%</div>
+        </div>
+        <div class="plat-row">
+          <div class="plat-name">🎵 TikTok Ads</div>
+          <div class="bar-track"><div class="bar-fill" style="--w:85%"></div></div>
+          <div class="plat-pct">85%</div>
+        </div>
+        <div class="plat-row">
+          <div class="plat-name">💼 LinkedIn Ads</div>
+          <div class="bar-track"><div class="bar-fill" style="--w:82%"></div></div>
+          <div class="plat-pct">82%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="impact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">By The Numbers</div>
+      <h2 class="sec-title">Measurable <span class="accent">impact</span></h2>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-card"><span class="big">200%</span><span class="cap">Client engagement growth</span></div>
+      <div class="impact-card"><span class="big">6x</span><span class="cap">Average ROAS</span></div>
+      <div class="impact-card"><span class="big">12M+</span><span class="cap">Social reach generated</span></div>
+      <div class="impact-card"><span class="big">20%</span><span class="cap">Brand awareness increase</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Career Path</div>
+      <h2 class="sec-title">Professional <span class="accent">experience</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">05/2024 — Present</div>
+        <div class="tl-marker"><div class="node"></div><div class="stem"></div></div>
+        <div class="tl-content">
+          <h3>B2B Sales & Marketing Manager</h3>
+          <span class="org">FPV Magic Electronic Trading LLC · Dubai, UAE</span>
+          <ul>
+            <li>Increased brand awareness by 20% through integrated digital campaigns across Meta, Google and trade event channels.</li>
+            <li>Built and executed B2B content and campaign strategy for drone technology resellers, contributing to 15% YoY revenue growth.</li>
+            <li>Delivered data-driven product demonstrations and digital strategy presentations to C-level and procurement stakeholders.</li>
+            <li>Produced performance reporting and campaign dashboards to guide budget allocation and channel optimisation.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">07/2021 — 03/2024</div>
+        <div class="tl-marker"><div class="node"></div><div class="stem"></div></div>
+        <div class="tl-content">
+          <h3>Key Account Manager (Remote)</h3>
+          <span class="org">Smart Advertisement · United Kingdom</span>
+          <ul>
+            <li>Designed and delivered customised paid media strategies across Meta, Google, TikTok and LinkedIn for enterprise advertiser accounts.</li>
+            <li>Led campaign briefings, creative direction and monthly performance reviews, ensuring alignment with client KPIs and budgets.</li>
+            <li>Partnered with creative and media buying teams to launch multi-platform campaigns on time and within budget.</li>
+            <li>Identified upsell opportunities through performance insights, growing account ad spend and revenue.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">07/2019 — 06/2021</div>
+        <div class="tl-marker"><div class="node"></div><div class="stem"></div></div>
+        <div class="tl-content">
+          <h3>B2B Sales & Marketing Executive</h3>
+          <span class="org">Ahmad Developers & Builders · Pakistan</span>
+          <ul>
+            <li>Conducted market and competitor analysis to shape go-to-market positioning for residential and commercial real estate campaigns.</li>
+            <li>Supported B2B sales efforts for institutional buyers through targeted lead generation and proposal development.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="freelance">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Parallel Track</div>
+      <h2 class="sec-title">Freelance & <span class="accent">international clients</span></h2>
+    </div>
+    <div class="freelance-card">
+      <div>
+        <h3>Content Strategy, Paid Media & Video Production</h3>
+        <p>02/2018 – 06/2024 · Remote / Global · Developed monthly content and paid media strategies for 50+ international B2B/B2C clients across four continents, producing short-form ad content with colour grading and motion graphics in Premiere Pro and After Effects.</p>
+      </div>
+      <div class="fl-stats">
+        <div><span class="n">4.7★</span><span class="l">56 REVIEWS</span></div>
+        <div><span class="n">50+</span><span class="l">CLIENTS</span></div>
+        <div><span class="n">4</span><span class="l">CONTINENTS</span></div>
+      </div>
+    </div>
+
+    <div class="testi-grid" style="margin-top:22px;">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Amazing work, very friendly and gets to the point. Knows which direction to point you and has great talent — you can't go wrong."</p>
+        <div class="testi-foot"><div class="avatar">K</div><div class="who"><b>khalilsood</b><span>🇺🇸 United States · Repeat Client</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Excellent and great to work with. Fast, professional and delivered exactly what I needed on time."</p>
+        <div class="testi-foot"><div class="avatar">C</div><div class="who"><b>carolinmac13</b><span>🇦🇺 Australia</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"The best person on Fiverr. Great communication, amazing work, always fast. Wonderful as always."</p>
+        <div class="testi-foot"><div class="avatar">E</div><div class="who"><b>evosza</b><span>🇺🇸 United States · Repeat Client</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Technical Toolkit</div>
+      <h2 class="sec-title">Platforms, software & <span class="accent">AI tools</span></h2>
+    </div>
+    <div class="tools-cloud">
+      <span class="tool-chip">Meta Ads Manager</span>
+      <span class="tool-chip">Google Ads</span>
+      <span class="tool-chip">TikTok Ads</span>
+      <span class="tool-chip">LinkedIn Ads</span>
+      <span class="tool-chip">Photoshop</span>
+      <span class="tool-chip">Illustrator</span>
+      <span class="tool-chip">Premiere Pro</span>
+      <span class="tool-chip">After Effects</span>
+      <span class="tool-chip">InDesign</span>
+      <span class="tool-chip">Canva</span>
+      <span class="tool-chip">Google ImageFX</span>
+      <span class="tool-chip">Ideogram.ai</span>
+      <span class="tool-chip">CapCut Pro</span>
+      <span class="tool-chip">Google Flow / Veo</span>
+      <span class="tool-chip">Kling AI</span>
+      <span class="tool-chip">Runway ML</span>
+      <span class="tool-chip">ChatGPT</span>
+      <span class="tool-chip">Claude AI</span>
+      <span class="tool-chip">HubSpot</span>
+      <span class="tool-chip">Salesforce</span>
+      <span class="tool-chip">Zoho CRM</span>
+      <span class="tool-chip">Pipedrive</span>
+      <span class="tool-chip">Monday.com</span>
+      <span class="tool-chip">Excel (Advanced)</span>
+      <span class="tool-chip">PowerPoint</span>
+      <span class="tool-chip">Word</span>
+      <span class="tool-chip">SharePoint</span>
+      <span class="tool-chip">WordPress</span>
+      <span class="tool-chip">Google Workspace</span>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Background</div>
+      <h2 class="sec-title">Education & <span class="accent">certifications</span></h2>
+    </div>
+    <div class="ed-grid">
+      <div class="ed-card">
+        <div class="tagline">Education</div>
+        <h4>MBA — Marketing</h4>
+        <span class="sub">Superior University, Lahore · 2016</span>
+        <br><br>
+        <h4>BA — Political Science</h4>
+        <span class="sub">University of the Punjab, Lahore · 2011</span>
+      </div>
+      <div class="ed-card">
+        <div class="tagline">Certifications & Licences</div>
+        <ul class="cert-list">
+          <li>Google Ads Display Certified</li>
+          <li>Google Ads Video Certified</li>
+          <li>UAE Driving License (valid to 10/2026)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Let's Connect</div>
+      <h2 class="sec-title">Ready to join <span class="accent">your team</span></h2>
+      <p class="sec-sub">Available immediately — full-time, part-time or contract. Based in Dubai, open to remote & hybrid roles worldwide.</p>
+    </div>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:awaisshahidpk@gmail.com">
+        <span class="ic">✉️</span><span class="l">Email</span><span class="v">awaisshahidpk@gmail.com</span>
+      </a>
+      <a class="contact-card" href="tel:+971582605516">
+        <span class="ic">📱</span><span class="l">Phone / WhatsApp</span><span class="v">+971 58 260 5516</span>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/awaisshahidpk/" target="_blank" rel="noopener">
+        <span class="ic">💼</span><span class="l">LinkedIn</span><span class="v">/in/awaisshahidpk</span>
+      </a>
+      <a class="contact-card" href="https://www.fiverr.com/sunny_pro" target="_blank" rel="noopener">
+        <span class="ic">🌐</span><span class="l">Fiverr</span><span class="v">@sunny_pro</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Awais Shahid ✦ 2026 · Dubai, UAE · <a href="mailto:awaisshahidpk@gmail.com">awaisshahidpk@gmail.com</a> · <a href="tel:+971582605516">+971 58 260 5516</a> · <a href="https://www.linkedin.com/in/awaisshahidpk/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+
+</body>
+</html>
